@@ -3,542 +3,478 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webinar de Microbiología Cervecera | ECA – Escuela de Cerveceros Artesanales</title>
-<meta name="description" content="Webinar gratuito de Microbiología Cervecera por Zoom. Lunes 30 de noviembre, 7:30 pm (hora CDMX). Levaduras, bacterias lácticas, contaminantes y estabilidad de tu cerveza.">
+<title>Ciencia y Química Cervecera — Webinar Gratuito | Aparta tu lugar</title>
+<meta name="description" content="Webinar gratuito en vivo por Zoom: ingredientes, fermentación, calidad y análisis para una mejor cerveza. Martes 15 de diciembre, 7:30 PM hora CDMX. Aparta tu lugar por WhatsApp.">
 <style>
   :root{
-    --bg-black:#000000;
-    --bg-dark:#000000;
-    --bg-deep:#000000;
-    --amber:#E8940A;
-    --yellow:#F5B301;
-    --yellow-bright:#FFC107;
-    --cream:#F3E6C8;
-    --white:#FFFFFF;
-    --ink:#1A1200;
-    --zoom-blue:#2D8CFF;
-    --green:#7A9A2E;
-    --card:#0D0D0D;
-    --card-2:#141414;
-    --line:rgba(245,179,1,.25);
+    --bg:#070503;
+    --bg2:#100b05;
+    --card:rgba(255,255,255,.045);
+    --card-border:rgba(245,168,0,.22);
+    --gold:#f5a800;
+    --gold2:#ffc83d;
+    --cream:#f7f1e3;
+    --muted:#c9bfa8;
+    --green:#25D366;
+    --green-dark:#1ebe5a;
+    --radius:18px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    background:var(--bg-deep);
+    background:var(--bg);
     color:var(--cream);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
     line-height:1.6;
     overflow-x:hidden;
   }
-  /* ---------- Fondo cervecero con "tanques" y burbujas ---------- */
-  .bg-decor{position:fixed;inset:0;pointer-events:none;z-index:0}
-  .bg-decor svg{width:100%;height:100%;display:block}
+  img,svg{max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
 
-  .wrap{position:relative;z-index:1}
-
-  /* ---------- Barra superior ---------- */
-  header.topbar{
-    background:rgba(0,0,0,.92);
-    border-bottom:2px solid rgba(245,179,1,.35);
-    padding:.8rem 1.2rem;
+  /* ---------- top bar ---------- */
+  .topbar{
     position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(6px);
+    background:rgba(7,5,3,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(245,168,0,.18);
   }
-  .topbar-inner{max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:.7rem}
-  .brand .logo{width:46px;height:46px;flex:0 0 46px}
-  .brand-name{display:flex;flex-direction:column;line-height:1.15}
-  .brand-name strong{color:var(--yellow-bright);font-size:1.05rem;letter-spacing:.06em}
-  .brand-name span{font-size:.78rem;color:var(--cream);opacity:.85}
-  .badge-row{display:flex;align-items:center;gap:.6rem}
-  .badge-webinar{
-    background:var(--yellow-bright);color:var(--ink);
-    font-weight:800;letter-spacing:.12em;font-size:.8rem;
-    padding:.3rem .9rem;border-radius:3px;
-    transform:rotate(-1.5deg);
-    box-shadow:0 3px 0 rgba(0,0,0,.35);
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.65rem 0;
   }
-  .badge-free{color:var(--white);font-style:italic;font-size:.95rem;font-weight:300}
-
-  /* ---------- HERO ---------- */
-  .hero{
-    max-width:1150px;margin:0 auto;
-    padding:clamp(2.2rem,5vw,4.5rem) clamp(1.2rem,4vw,3rem) clamp(2rem,5vw,3.5rem);
-    display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,4vw,3.5rem);align-items:center;
-  }
-  .hero-copy h1{
-    font-size:clamp(2.5rem,7vw,4.6rem);
-    line-height:1.02;font-weight:800;
-    letter-spacing:-.01em;text-transform:uppercase;
-  }
-  .hero-copy h1 .t-white{color:var(--white);display:block}
-  .hero-copy h1 .t-yellow{
-    color:var(--yellow-bright);display:block;
-    text-shadow:0 0 28px rgba(245,179,1,.45);
-  }
-  .hero-tag{
-    margin-top:1.1rem;
-    border-left:5px solid var(--yellow-bright);
-    padding:.15rem 0 .15rem 1rem;
-    font-style:italic;font-size:clamp(1rem,2.2vw,1.3rem);
-    color:var(--white);
-  }
-  .hero-cta{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+  .brand{display:flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:.02em;font-size:clamp(.85rem,2.5vw,1rem)}
+  .brand .wheat{color:var(--gold);flex-shrink:0}
+  .brand span small{display:block;font-weight:500;color:var(--muted);font-size:.68em;letter-spacing:.12em;text-transform:uppercase}
   .btn{
-    display:inline-flex;align-items:center;gap:.6rem;
-    font-weight:700;text-decoration:none;border-radius:10px;
-    padding:.95rem 1.6rem;font-size:1.02rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    padding:.85rem 1.6rem;border-radius:999px;text-decoration:none;
+    font-weight:800;font-size:clamp(.9rem,2.4vw,1.05rem);
     transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
-    cursor:pointer;
+    cursor:pointer;border:none;white-space:nowrap;
   }
-  .btn-wa{
-    background:linear-gradient(180deg,var(--yellow-bright),var(--yellow));
-    color:var(--ink);
-    box-shadow:0 8px 24px rgba(245,179,1,.35), inset 0 -3px 0 rgba(0,0,0,.18);
-  }
-  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,179,1,.45), inset 0 -3px 0 rgba(0,0,0,.18)}
-  .btn-wa svg{width:22px;height:22px;flex:0 0 22px}
-  .countdown-note{font-size:.86rem;color:var(--cream);opacity:.8}
-  .countdown-note strong{color:var(--yellow-bright)}
+  .btn-wa{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#062b12;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,211,102,.5)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#221500;box-shadow:0 8px 24px rgba(245,168,0,.3)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,168,0,.45)}
+  .btn-xl{padding:1.1rem 2.4rem;font-size:clamp(1rem,3vw,1.2rem)}
+  .topbar .btn{padding:.55rem 1.1rem;font-size:.85rem}
+  @media (max-width:560px){.topbar .btn span{display:none}.topbar .btn{padding:.55rem 1rem}}
+  .btn svg{width:1.25em;height:1.25em;flex-shrink:0}
 
-  /* Visual del hero: imagen del afiche del webinar */
-  .hero-visual{position:relative;display:flex;justify-content:center}
-  .hero-visual .poster{
-    width:min(100%,460px);height:auto;display:block;
-    border-radius:14px;
-    border:1px solid rgba(245,179,1,.45);
-    box-shadow:0 22px 55px rgba(0,0,0,.75), 0 0 38px rgba(245,179,1,.14);
-  }
-
-  /* ---------- Franja de datos del evento ---------- */
-  .event-strip{
-    max-width:1150px;margin:0 auto 0;padding:0 clamp(1.2rem,4vw,3rem);
-  }
-  .event-box{
-    background:linear-gradient(180deg,rgba(20,20,20,.92),rgba(10,10,10,.95));
-    border:1px solid var(--line);
-    border-radius:14px;
-    display:grid;grid-template-columns:repeat(3,1fr);
-    box-shadow:0 18px 50px rgba(0,0,0,.8);
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(3rem,8vw,5.5rem) 0 clamp(2.5rem,6vw,4rem);
+    text-align:center;
     overflow:hidden;
   }
-  .event-cell{
-    padding:1.3rem 1rem;text-align:center;
-    display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;
   }
-  .event-cell + .event-cell{border-left:1px solid rgba(255,255,255,.18)}
-  .event-cell .ic{width:30px;height:30px;margin-bottom:.1rem}
-  .event-cell .lbl{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:.75}
-  .event-cell .val{font-size:clamp(1.02rem,2.4vw,1.22rem);font-weight:800;color:var(--white)}
-  .event-cell .val small{display:block;font-size:.8rem;font-weight:400;color:var(--cream);opacity:.8}
-  .event-cell.zoom .val{color:var(--zoom-blue)}
-
-  /* ---------- Secciones ---------- */
-  section{max-width:1150px;margin:0 auto;padding:clamp(2.5rem,6vw,4.2rem) clamp(1.2rem,4vw,3rem) 0}
-  .sec-head{margin-bottom:1.6rem}
-  .kicker{
-    display:inline-block;background:var(--yellow-bright);color:var(--ink);
-    font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
-    padding:.25rem .8rem;border-radius:3px;transform:rotate(-1deg);
-    box-shadow:0 3px 0 rgba(0,0,0,.35);
-  }
-  h2{
-    color:var(--white);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;
-    margin-top:.9rem;line-height:1.15;
-  }
-  h2 em{color:var(--yellow-bright);font-style:normal}
-
-  .lead{font-size:1.05rem;color:var(--cream);max-width:70ch;margin-top:.9rem}
-  .lead strong{color:var(--yellow-bright)}
-
-  /* Temas */
-  .topics{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-  .topic{
-    background:linear-gradient(180deg,var(--card),var(--card-2));
-    border:1px solid var(--line);border-radius:12px;
-    padding:1.35rem 1.4rem;display:flex;gap:.95rem;align-items:flex-start;
-    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
-  }
-  .topic:hover{transform:translateY(-4px);border-color:rgba(245,179,1,.55);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-  .topic .check{
-    flex:0 0 40px;width:40px;height:40px;border-radius:50%;
-    background:var(--yellow-bright);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 18px rgba(245,179,1,.4);
-  }
-  .topic .check svg{width:20px;height:20px}
-  .topic h3{color:var(--white);font-size:1.06rem;font-weight:700;margin-bottom:.3rem}
-  .topic p{font-size:.92rem;color:var(--cream);opacity:.85}
-
-  /* Dirigido a */
-  .audience{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-  .aud{
-    background:linear-gradient(180deg,var(--card),var(--card-2));
-    border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;
-    display:flex;gap:.85rem;align-items:center;transition:border-color .15s ease
-  }
-  .aud:hover{border-color:rgba(245,179,1,.5)}
-  .aud .emo{font-size:1.7rem;line-height:1}
-  .aud h3{color:var(--white);font-size:1rem;font-weight:700}
-  .aud p{font-size:.87rem;color:var(--cream);opacity:.8}
-
-  /* Pasos / CTA final */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:step}
-  .step{
-    background:linear-gradient(180deg,var(--card),var(--card-2));
-    border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.3rem;position:relative;
-  }
-  .step .num{
-    position:absolute;top:-14px;left:1rem;
-    background:var(--yellow-bright);color:var(--ink);
-    width:30px;height:30px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:.9rem;
-    box-shadow:0 4px 12px rgba(245,179,1,.4);
-  }
-  .step h3{color:var(--white);font-size:1rem;font-weight:700;margin:.4rem 0 .35rem}
-  .step p{font-size:.9rem;color:var(--cream);opacity:.85}
-
-  /* ---------- CTA final ---------- */
-  .final-cta{
-    max-width:1150px;margin:clamp(2.5rem,6vw,4rem) auto 0;padding:0 clamp(1.2rem,4vw,3rem);
-  }
-  .final-box{
-    background:
-      radial-gradient(120% 160% at 15% 0%,rgba(245,179,1,.10),transparent 55%),
-      linear-gradient(180deg,#101010,#000000);
-    border:1px solid rgba(245,179,1,.4);
-    border-radius:18px;text-align:center;
-    padding:clamp(2.2rem,6vw,3.6rem) clamp(1.4rem,5vw,3rem);
-    box-shadow:0 24px 60px rgba(0,0,0,.85);
-  }
-  .final-box .yellow-band{
-    display:inline-block;background:var(--yellow-bright);color:var(--ink);
-    font-weight:800;font-size:clamp(.95rem,2.2vw,1.15rem);
-    padding:.45rem 1.3rem;border-radius:4px;transform:rotate(-1deg);
-    box-shadow:0 4px 0 rgba(0,0,0,.35);
-    margin-bottom:1.2rem;
-  }
-  .final-box h2{margin-top:0}
-  .final-box p{max-width:60ch;margin:.8rem auto 1.6rem;color:var(--cream)}
-  .btn-wa.big{font-size:clamp(1.05rem,2.5vw,1.25rem);padding:1.05rem 2.1rem}
-  .btn-ghost{
-    background:transparent;color:var(--yellow-bright);
-    border:2px solid rgba(245,179,1,.6);
-  }
-  .btn-ghost:hover{background:rgba(245,179,1,.12);transform:translateY(-3px)}
-  .cupo{
-    margin-top:1.1rem;font-style:italic;font-size:.95rem;color:var(--white);
+  .hero::before{width:480px;height:480px;background:#b96a00;top:-180px;left:-160px}
+  .hero::after{width:420px;height:420px;background:#8a5a00;bottom:-200px;right:-140px}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{
     display:inline-flex;align-items:center;gap:.5rem;
-    background:rgba(0,0,0,.55);padding:.35rem .9rem;border-radius:6px;
+    background:rgba(245,168,0,.12);
+    border:1px solid rgba(245,168,0,.45);
+    color:var(--gold2);
+    padding:.5rem 1.2rem;border-radius:999px;
+    font-weight:800;font-size:clamp(.75rem,2.2vw,.9rem);
+    letter-spacing:.14em;text-transform:uppercase;
   }
+  .hero h1{
+    margin:1.2rem auto .6rem;
+    font-size:clamp(2.3rem,8vw,4.4rem);
+    line-height:1.05;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    max-width:15ch;
+  }
+  .hero h1 .gold{
+    background:linear-gradient(120deg,var(--gold2),var(--gold) 55%,#c97a00);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:none;
+  }
+  .hero .tagline{
+    font-size:clamp(1.05rem,3vw,1.4rem);
+    color:var(--muted);
+    max-width:38ch;margin:0 auto 1.6rem;
+    font-style:italic;
+  }
+  .hero-cta{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+  .note{font-size:.85rem;color:var(--muted)}
+  .note strong{color:var(--gold2)}
 
-  /* ---------- Footer ---------- */
-  footer{
-    margin-top:clamp(2.5rem,6vw,4rem);
-    border-top:1px solid rgba(255,255,255,.14);
-    background:#000000;
-    padding:1.6rem 1.2rem 2rem;text-align:center;
+  /* ---------- info chips ---------- */
+  .chips{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;
+    margin:2rem auto 0;max-width:720px;
   }
-  .foot-brand{display:inline-flex;align-items:center;gap:.6rem;justify-content:center}
-  .foot-brand .logo{width:34px;height:34px}
-  .foot-brand span{color:var(--white);font-weight:700}
-  .foot-brand small{display:block;color:var(--cream);opacity:.7;font-weight:400;font-size:.78rem}
-  footer p.credits{margin-top:.7rem;font-size:.8rem;color:var(--cream);opacity:.6}
+  .chip{
+    display:flex;align-items:center;gap:.6rem;
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:14px;padding:.7rem 1.2rem;
+    font-weight:700;font-size:clamp(.85rem,2.4vw,1rem);
+  }
+  .chip .ic{color:var(--gold);display:flex}
+  .chip small{display:block;font-weight:500;color:var(--muted);font-size:.78em}
 
-  /* ---------- Responsive ---------- */
-  @media (max-width:900px){
-    .hero{grid-template-columns:1fr;text-align:left}
-    .hero-visual{order:-1;margin-bottom:.5rem}
-    .hero-visual .poster{width:min(82%,340px)}
+  /* ---------- countdown ---------- */
+  .countdown{
+    margin:2.4rem auto 0;max-width:560px;
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:var(--radius);padding:1.2rem 1rem 1.4rem;
   }
-  @media (max-width:640px){
-    .topics,.audience,.steps{grid-template-columns:1fr}
-    .event-box{grid-template-columns:1fr}
-    .event-cell + .event-cell{border-left:none;border-top:1px solid rgba(255,255,255,.18)}
-    .badge-row{order:3;width:100%;justify-content:flex-start}
-    .hero-copy h1{font-size:clamp(2.2rem,11vw,3rem)}
-    .hero-cta .btn{width:100%;justify-content:center}
-    .final-box .btn{width:100%;justify-content:center}
-    .hero-visual .poster{width:100%;max-width:420px}
+  .countdown p{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.8rem}
+  .cd-grid{display:flex;justify-content:center;gap:clamp(.5rem,2vw,1rem)}
+  .cd-cell{flex:1;max-width:120px}
+  .cd-num{
+    font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900;color:var(--gold2);
+    font-variant-numeric:tabular-nums;
+    background:rgba(245,168,0,.08);border:1px solid rgba(245,168,0,.25);
+    border-radius:12px;padding:.5rem 0;
   }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(245,168,0,.45)}
+    70%{box-shadow:0 0 0 12px rgba(245,168,0,0)}
+    100%{box-shadow:0 0 0 0 rgba(245,168,0,0)}
+  }
+  .cd-s{animation:pulse 1.5s infinite;border-color:rgba(245,168,0,.6)}
+  .final .countdown{margin:0 auto 1.8rem}
+  .cd-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+
+  /* ---------- sections ---------- */
+  section.block{padding:clamp(3rem,7vw,4.5rem) 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto clamp(2rem,5vw,3rem)}
+  .sec-head .kicker{color:var(--gold2);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.72rem,2.2vw,.85rem)}
+  .sec-head h2{font-size:clamp(1.7rem,5.5vw,2.6rem);font-weight:900;text-transform:uppercase;line-height:1.15;margin:.5rem 0 .8rem}
+  .sec-head p{color:var(--muted);font-size:clamp(.95rem,2.6vw,1.1rem)}
+
+  /* ---------- topics ---------- */
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  @media (max-width:680px){.grid-2{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:var(--radius);padding:clamp(1.3rem,3.5vw,1.8rem);
+    text-align:left;position:relative;overflow:hidden;
+    transition:transform .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(245,168,0,.55)}
+  .card .num{
+    position:absolute;top:.4rem;right:.8rem;font-size:3.4rem;font-weight:900;
+    color:rgba(245,168,0,.10);line-height:1;
+  }
+  .card .icon{
+    width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:rgba(245,168,0,.14);border:1px solid rgba(245,168,0,.35);
+    color:var(--gold2);margin-bottom:1rem;font-size:1.5rem;
+  }
+  .card h3{font-size:clamp(1.05rem,3vw,1.25rem);margin-bottom:.5rem}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- for who ---------- */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  @media (max-width:820px){.split{grid-template-columns:1fr}}
+  .check-list{list-style:none;display:grid;gap:.9rem;margin-top:1.2rem}
+  .check-list li{display:flex;gap:.8rem;align-items:flex-start;font-size:clamp(.95rem,2.6vw,1.05rem)}
+  .check-list .ck{
+    flex-shrink:0;width:26px;height:26px;border-radius:50%;margin-top:.1rem;
+    background:rgba(245,168,0,.16);border:1px solid rgba(245,168,0,.5);
+    color:var(--gold2);display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.85rem;
+  }
+  .panel{
+    background:linear-gradient(160deg,rgba(245,168,0,.10),rgba(245,168,0,.03));
+    border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:clamp(1.4rem,4vw,2rem);
+  }
+  .panel h3{font-size:clamp(1.1rem,3vw,1.3rem);margin-bottom:.6rem}
+  .panel .meta{display:grid;gap:.7rem;margin-top:1.2rem}
+  .panel .meta div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(245,168,0,.25);padding-bottom:.6rem;font-size:.95rem}
+  .panel .meta span:first-child{color:var(--muted)}
+  .panel .meta span:last-child{font-weight:800;color:var(--gold2);text-align:right}
+
+  /* ---------- takeaways strip ---------- */
+  .strip{
+    background:linear-gradient(120deg,#1a1206,#0c0a07);
+    border-top:1px solid rgba(245,168,0,.25);
+    border-bottom:1px solid rgba(245,168,0,.25);
+  }
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+  @media (max-width:680px){.strip .wrap{grid-template-columns:repeat(2,1fr)}}
+  .strip b{display:block;font-size:clamp(1.4rem,4.5vw,2rem);color:var(--gold2);font-weight:900}
+  .strip small{color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:.8rem}
+  details{
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:14px;padding:1rem 1.3rem;
+  }
+  details[open]{border-color:rgba(245,168,0,.5)}
+  summary{
+    cursor:pointer;font-weight:800;font-size:clamp(.95rem,2.6vw,1.05rem);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold2);font-size:1.4rem;font-weight:900;flex-shrink:0}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);margin-top:.7rem;font-size:.95rem}
+
+  /* ---------- final cta ---------- */
+  .final{
+    text-align:center;position:relative;overflow:hidden;
+    padding:clamp(3.5rem,8vw,5.5rem) 0;
+    background:radial-gradient(ellipse 70% 90% at 50% 110%,rgba(185,106,0,.4),transparent 60%),var(--bg2);
+  }
+  .final h2{
+    font-size:clamp(2rem,7vw,3.4rem);font-weight:900;text-transform:uppercase;
+    background:linear-gradient(120deg,var(--gold2),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:.7rem;
+  }
+  .final p{color:var(--muted);max-width:46ch;margin:0 auto 1.8rem;font-size:clamp(1rem,2.8vw,1.15rem)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid rgba(245,168,0,.15);padding:1.6rem 0 2.2rem;text-align:center}
+  footer p{color:var(--muted);font-size:.8rem;max-width:60ch;margin:0 auto .3rem}
+  footer a{color:var(--gold2);text-decoration:none}
 </style>
 </head>
 <body>
 
-<!-- Fondo decorativo negro: tanques de fermentación + burbujas -->
-<div class="bg-decor" aria-hidden="true">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="gTank" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#141414"/>
-        <stop offset="1" stop-color="#000000"/>
-      </linearGradient>
-      <radialGradient id="gGlow" cx="50%" cy="0%" r="90%">
-        <stop offset="0" stop-color="#1A1200" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#000000" stop-opacity="1"/>
-      </radialGradient>
-      <radialGradient id="gBub" cx="35%" cy="35%" r="80%">
-        <stop offset="0" stop-color="#FFC107" stop-opacity=".22"/>
-        <stop offset="1" stop-color="#FFC107" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1440" height="900" fill="#000000"/>
-    <rect width="1440" height="900" fill="url(#gGlow)"/>
-    <!-- tanques de acero desenfocados -->
-    <g opacity=".4">
-      <rect x="930" y="140" width="150" height="620" rx="75" fill="url(#gTank)" stroke="#241a06" stroke-width="2"/>
-      <rect x="1120" y="220" width="150" height="540" rx="75" fill="url(#gTank)" stroke="#241a06" stroke-width="2"/>
-      <rect x="1310" y="300" width="150" height="460" rx="75" fill="url(#gTank)" stroke="#241a06" stroke-width="2"/>
-      <circle cx="1005" cy="150" r="30" fill="none" stroke="#2b2008" stroke-width="6"/>
-      <circle cx="1195" cy="230" r="30" fill="none" stroke="#2b2008" stroke-width="6"/>
-      <circle cx="1385" cy="310" r="30" fill="none" stroke="#2b2008" stroke-width="6"/>
-    </g>
-    <!-- burbujas flotantes -->
-    <g fill="url(#gBub)">
-      <circle cx="180" cy="180" r="26"/>
-      <circle cx="360" cy="90" r="14"/>
-      <circle cx="240" cy="640" r="18"/>
-      <circle cx="1240" cy="700" r="12"/>
-      <circle cx="80" cy="420" r="9"/>
-      <circle cx="700" cy="60" r="8"/>
-    </g>
-    <!-- motas de levadura -->
-    <g fill="#E8940A" opacity=".18">
-      <circle cx="520" cy="240" r="3.5"/><circle cx="560" cy="300" r="2.5"/>
-      <circle cx="480" cy="330" r="3"/><circle cx="600" cy="210" r="2"/>
-      <circle cx="880" cy="760" r="3"/><circle cx="920" cy="800" r="2.5"/>
-      <circle cx="840" cy="820" r="2"/><circle cx="300" cy="120" r="2.5"/>
-    </g>
-  </svg>
+<!-- ======= TOP BAR ======= -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <svg class="wheat" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.5 2 2 4 2 6 0 1.5-.7 2.7-2 3.4C10.7 10.7 10 9.5 10 8c0-2 .5-4 2-6zm-5.6 5.2c2.2.6 3.7 1.8 4.4 3.6.3.8.2 1.6-.2 2.3-.9-.3-1.9-1-2.6-2-.8-1.1-1.3-2.4-1.6-3.9zm11.2 0c-.3 1.5-.8 2.8-1.6 3.9-.7 1-1.7 1.7-2.6 2-.4-.7-.5-1.5-.2-2.3.7-1.8 2.2-3 4.4-3.6zM6.4 12.6c2.2.6 3.7 1.8 4.4 3.6.3.8.2 1.6-.2 2.3-.9-.3-1.9-1-2.6-2-.8-1.1-1.3-2.4-1.6-3.9zm11.2 0c-.3 1.5-.8 2.8-1.6 3.9-.7 1-1.7 1.7-2.6 2-.4-.7-.5-1.5-.2-2.3.7-1.8 2.2-3 4.4-3.6zM11 19h2v3h-2z"/></svg>
+      <span>Ciencia &amp; Química Cervecera<small>Webinar gratuito</small></span>
+    </div>
+    <a class="btn btn-wa" href="https://chat.whatsapp.com/F38jOUYcGIlEr1lafZLeQ8" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.03 4C9.4 4 4.03 9.37 4.03 16c0 2.1.55 4.06 1.5 5.77L4 28l6.4-1.5A11.94 11.94 0 0 0 16.03 28c6.63 0 12-5.37 12-12s-5.37-12-12-12zm0 21.8c-1.86 0-3.6-.5-5.1-1.38l-.37-.22-3.8.9.9-3.7-.24-.38A9.73 9.73 0 0 1 6.23 16c0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8zm5.5-7.3c-.3-.15-1.78-.88-2.06-.98-.27-.1-.47-.15-.67.15-.2.3-.77.98-.94 1.18-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.5 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.13-.27-.2-.57-.35z"/></svg>
+      <span>Apartar mi lugar</span>
+    </a>
+  </div>
 </div>
 
-<div class="wrap">
+<!-- ======= HERO ======= -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">🔬 Webinar gratuito · En vivo por Zoom</span>
+    <h1>Ciencia y <span class="gold">Química Cervecera</span></h1>
+    <p class="tagline">Conocimiento, análisis y procesos para una mejor cerveza.</p>
 
-  <!-- ============ BARRA SUPERIOR ============ -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M18 6h28l-4 20a12 12 0 0 1-6 8v22a4 4 0 0 0 4 4v4H24v-4a4 4 0 0 0 4-4V34a12 12 0 0 1-6-8z"
-                fill="#FFC107" stroke="#1A1200" stroke-width="2.5"/>
-          <path d="M23 6h18l-2 10H25z" fill="#fff" opacity=".85"/>
-          <path d="M52 46c6-2 10-8 10-14l-8 2-2 12z" fill="#7A9A2E"/>
-          <path d="M12 46c-6-2-10-8-10-14l8 2 2 12z" fill="#7A9A2E"/>
-          <path d="M32 58c-3-1.6-5-4-5-7 2.8.4 5 1.8 5 3.6V58zm0 0c3-1.6 5-4 5-7-2.8.4-5 1.8-5 3.6V58z" fill="#D9A404"/>
-        </svg>
-        <div class="brand-name">
-          <strong>ECA</strong>
-          <span>Escuela de Cerveceros Artesanales</span>
-        </div>
-      </div>
-      <div class="badge-row">
-        <span class="badge-webinar">WEBINAR</span>
-        <span class="badge-free">Gratuito</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============ HERO ============ -->
-  <div class="hero">
-    <div class="hero-copy">
-      <h1>
-        <span class="t-white">Microbiología</span>
-        <span class="t-yellow">Cervecera</span>
-      </h1>
-      <p class="hero-tag">Entiende los microorganismos que dan vida a tu cerveza.</p>
-
-      <div class="hero-cta">
-        <a class="btn btn-wa" href="https://chat.whatsapp.com/F38jOUYcGIlEr1lafZLeQ8" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12.04 2a9.9 9.9 0 0 0-8.51 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 0 16.2 8 8 0 0 1-4.13-1.15l-.3-.18-3.08.81.82-3-.2-.32A8.1 8.1 0 0 1 12.04 3.8Z"/>
-            <path d="M6.9 7.5c.2-.44.4-.44.64-.45.2 0 .46 0 .66.44.23.5.77 1.9.83 2.04.07.14.1.3.02.48-.3.6-.63.58-.47.87.63 1.1 1.36 1.72 2.4 2.27.18.1.35.08.48-.07.14-.17.6-.7.76-.94.12-.17.24-.2.42-.12.17.08 1.6.77 1.6.77.4.2.47.3.47.5-.06.7-.55 1.38-1.5 1.66-1.35.4-2.66-.5-3.72-1.33-1-.83-1.77-1.94-2.05-2.9-.3-1.04-.3-1.77-.14-2.44.16-.7.44-.95.7-1.3.05-.06.05-.06.1-.07Z"/>
-          </svg>
-          Únete al grupo de WhatsApp
-        </a>
-        <p class="countdown-note" id="countdown-note"><strong>Lunes 30 de noviembre</strong> · 7:30 pm (CDMX) · por Zoom</p>
-      </div>
+    <div class="hero-cta">
+      <a class="btn btn-wa btn-xl" href="https://chat.whatsapp.com/F38jOUYcGIlEr1lafZLeQ8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.03 4C9.4 4 4.03 9.37 4.03 16c0 2.1.55 4.06 1.5 5.77L4 28l6.4-1.5A11.94 11.94 0 0 0 16.03 28c6.63 0 12-5.37 12-12s-5.37-12-12-12zm0 21.8c-1.86 0-3.6-.5-5.1-1.38l-.37-.22-3.8.9.9-3.7-.24-.38A9.73 9.73 0 0 1 6.23 16c0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8zm5.5-7.3c-.3-.15-1.78-.88-2.06-.98-.27-.1-.47-.15-.67.15-.2.3-.77.98-.94 1.18-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.5 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.13-.27-.2-.57-.35z"/></svg>
+        ¡Aparta tu lugar gratis!
+      </a>
+      <span class="note">Únete al grupo de <strong>WhatsApp</strong> y recibe el enlace de Zoom + recordatorios</span>
     </div>
 
-    <div class="hero-visual">
-      <img class="poster" src="webinar-microbiologia-cervecera.jpg"
-           alt="Afiche del Webinar de Microbiología Cervecera: título con copa de cerveza, microscopio y levaduras; lunes 30 de noviembre, 7:30 pm por Zoom. ECA – Escuela de Cerveceros Artesanales."
-           width="900" height="900" loading="eager">
+    <div class="chips">
+      <div class="chip"><span class="ic">📅</span><span>Martes 15<small>de diciembre</small></span></div>
+      <div class="chip"><span class="ic">🕘</span><span>7:30 PM<small>hora CDMX</small></span></div>
+      <div class="chip"><span class="ic">💻</span><span>En vivo<small>por Zoom</small></span></div>
+      <div class="chip"><span class="ic">🎟️</span><span>Acceso libre<small>cupos limitados</small></span></div>
     </div>
-  </div>
 
-  <!-- ============ FRANJA DE DATOS ============ -->
-  <div class="event-strip">
-    <div class="event-box">
-      <div class="event-cell">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="5" width="18" height="16" rx="2"/>
-          <path d="M8 3v4M16 3v4M3 10h18"/>
-        </svg>
-        <span class="lbl">Fecha</span>
-        <span class="val">Lunes 30 de noviembre<small>2026</small></span>
-      </div>
-      <div class="event-cell">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
-        </svg>
-        <span class="lbl">Hora</span>
-        <span class="val">7:30 pm<small>Hora CDMX</small></span>
-      </div>
-      <div class="event-cell zoom">
-        <svg class="ic" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <rect width="24" height="24" rx="12" fill="#2D8CFF"/>
-          <path d="M6 8.5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 15 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 15.5z" fill="#fff"/>
-          <path d="M15.5 10.8 19 8.4c.6-.4 1.4 0 1.4.8v5.6c0 .8-.8 1.2-1.4.8l-3.5-2.4z" fill="#fff"/>
-        </svg>
-        <span class="lbl">Modalidad</span>
-        <span class="val">Por: Zoom<small>En vivo</small></span>
+    <div class="countdown">
+      <p>La sesión comienza en</p>
+      <div class="cd-grid">
+        <div class="cd-cell"><div class="cd-num cd-d">--</div><div class="cd-lbl">Días</div></div>
+        <div class="cd-cell"><div class="cd-num cd-h">--</div><div class="cd-lbl">Horas</div></div>
+        <div class="cd-cell"><div class="cd-num cd-m">--</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-cell"><div class="cd-num cd-s">--</div><div class="cd-lbl">Seg</div></div>
       </div>
     </div>
   </div>
+</header>
 
-  <!-- ============ TEMAS ============ -->
-  <section id="temas">
+<!-- ======= TOPICS ======= -->
+<section class="block" id="temario">
+  <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Aprende sobre</span>
-      <h2>La ciencia detrás de <em>cada cerveza</em></h2>
+      <span class="kicker">Lo que aprenderás</span>
+      <h2>Del análisis a la espuma perfecta</h2>
+      <p>Cuatro módulos enfocados en lo que de verdad transforma tu proceso cervecero, de la materia prima al vaso final.</p>
     </div>
-    <div class="topics">
-      <div class="topic">
-        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1200" stroke-width="3.2" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
-        <div><h3>Levaduras: tipos, funciones y manejo</h3>
-        <p>Los microorganismos que convierten el mosto en cerveza: cómo elegirlos, propagarlos y cuidarlos en cada fermentación.</p></div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="num">01</span>
+        <div class="icon">🌾</div>
+        <h3>Ingredientes y su impacto</h3>
+        <p>Agua, malta, lúpulo y levadura: cómo cada decisión sobre la materia prima moldea el aroma, el sabor y el cuerpo de tu cerveza.</p>
       </div>
-      <div class="topic">
-        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1200" stroke-width="3.2" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
-        <div><h3>Bacterias lácticas y su impacto</h3>
-        <p>Aliadas de estilos como Berliner Weisse o Gose, y su papel en la acidez, el aroma y la profundidad de sabor.</p></div>
+      <div class="card">
+        <span class="num">02</span>
+        <div class="icon">⚗️</div>
+        <h3>Fermentación y control de procesos</h3>
+        <p>Temperatura, tiempos y seguimiento de la fermentación. Domina la etapa donde se gana — o se pierde — la calidad.</p>
       </div>
-      <div class="topic">
-        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1200" stroke-width="3.2" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
-        <div><h3>Microorganismos indeseables y cómo evitarlos</h3>
-        <p>Identifica los contaminantes que arruinan lotes enteros y aprende las buenas prácticas de higiene que los mantienen a raya.</p></div>
+      <div class="card">
+        <span class="num">03</span>
+        <div class="icon">🧪</div>
+        <h3>Calidad y análisis</h3>
+        <p>Métodos y mediciones clave (densidad, pH, amargor) para diagnosticar tu proceso con datos y no con suposiciones.</p>
       </div>
-      <div class="topic">
-        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1200" stroke-width="3.2" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
-        <div><h3>Salud y estabilidad de tu cerveza</h3>
-        <p>Claves para lograr fermentaciones consistentes y una cerveza estable, con la calidad que esperan tus clientes.</p></div>
+      <div class="card">
+        <span class="num">04</span>
+        <div class="icon">🍺</div>
+        <h3>Estilos y tendencias</h3>
+        <p>Qué define a cada estilo, hacia dónde se mueve el mercado y cómo aplicar esas tendencias a tus propias recetas.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ DIRIGIDO A ============ -->
-  <section id="audiencia">
-    <div class="sec-head">
-      <span class="kicker">Dirigido a</span>
-      <h2>¿Para quién <em>es este webinar?</em></h2>
-    </div>
-    <div class="audience">
-      <div class="aud">
-        <div class="emo">🍺</div>
-        <div><h3>Cerveceros artesanales</h3><p>Que quieren dominar el control microbiológico de su producción.</p></div>
-      </div>
-      <div class="aud">
-        <div class="emo">🧪</div>
-        <div><h3>Estudiantes y homebrewers</h3><p>Con o sin experiencia, listos para entender la ciencia de la fermentación.</p></div>
-      </div>
-      <div class="aud">
-        <div class="emo">🏭</div>
-        <div><h3>Personal de cervecerías</h3><p>Involucrado en calidad, control de procesos y buenas prácticas de higiene.</p></div>
-      </div>
-      <div class="aud">
-        <div class="emo">👀</div>
-        <div><h3>Curiosos de la ciencia cervecera</h3><p>Cualquier persona apasionada por saber qué hay dentro de su vaso.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CÓMO PARTICIPAR ============ -->
-  <section id="registro">
-    <div class="sec-head">
-      <span class="kicker">Registro</span>
-      <h2>Asistir es <em>tan simple</em> como 1&nbsp;·&nbsp;2&nbsp;·&nbsp;3</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <span class="num">1</span>
-        <h3>Únete al grupo de WhatsApp</h3>
-        <p>Toca el botón <strong style="color:#FFC107">«Únete al grupo de WhatsApp»</strong> para registrar tu asistencia en el grupo oficial del webinar.</p>
-      </div>
-      <div class="step">
-        <span class="num">2</span>
-        <h3>Confirma tu registro</h3>
-        <p>Ya dentro del grupo recibirás la confirmación y el enlace de Zoom antes del evento. ¡Cupo limitado, no te quedes fuera!</p>
-      </div>
-      <div class="step">
-        <span class="num">3</span>
-        <h3>Conéctate el día del webinar</h3>
-        <p>Lunes 30 de noviembre, 7:30 pm (hora CDMX). Prepara tus preguntas: la sesión es en vivo y gratuita por Zoom.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA FINAL ============ -->
-  <div class="final-cta">
-    <div class="final-box">
-      <span class="yellow-band">¡Aprende, aplica y disfruta la ciencia cervecera!</span>
-      <h2>Reserva tu lugar <em>ahora</em></h2>
-      <p>El registro se realiza a través de nuestro grupo de WhatsApp: únete, confirma tu asistencia y recibe ahí mismo el enlace de Zoom. Evento <strong style="color:#FFC107">gratuito</strong>, en vivo y con cupo limitado.</p>
-      <div style="display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center">
-        <a class="btn btn-wa big" href="https://chat.whatsapp.com/F38jOUYcGIlEr1lafZLeQ8" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12.04 2a9.9 9.9 0 0 0-8.51 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 0 16.2 8 8 0 0 1-4.13-1.15l-.3-.18-3.08.81.82-3-.2-.32A8.1 8.1 0 0 1 12.04 3.8Z"/>
-            <path d="M6.9 7.5c.2-.44.4-.44.64-.45.2 0 .46 0 .66.44.23.5.77 1.9.83 2.04.07.14.1.3.02.48-.3.6-.63.58-.47.87.63 1.1 1.36 1.72 2.4 2.27.18.1.35.08.48-.07.14-.17.6-.7.76-.94.12-.17.24-.2.42-.12.17.08 1.6.77 1.6.77.4.2.47.3.47.5-.06.7-.55 1.38-1.5 1.66-1.35.4-2.66-.5-3.72-1.33-1-.83-1.77-1.94-2.05-2.9-.3-1.04-.3-1.77-.14-2.44.16-.7.44-.95.7-1.3.05-.06.05-.06.1-.07Z"/>
-          </svg>
-          Registrate en el grupo de WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="#temas">Ver temas del webinar</a>
-      </div>
-      <span class="cupo">⏳ ¡Cupo limitado! · Confirmamos por WhatsApp</span>
     </div>
   </div>
+</section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <div class="foot-brand">
-      <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M18 6h28l-4 20a12 12 0 0 1-6 8v22a4 4 0 0 0 4 4v4H24v-4a4 4 0 0 0 4-4V34a12 12 0 0 1-6-8z" fill="#FFC107" stroke="#1A1200" stroke-width="2.5"/>
-        <path d="M23 6h18l-2 10H25z" fill="#fff" opacity=".85"/>
-        <path d="M52 46c6-2 10-8 10-14l-8 2-2 12z" fill="#7A9A2E"/>
-        <path d="M12 46c-6-2-10-8-10-14l8 2 2 12z" fill="#7A9A2E"/>
-      </svg>
-      <div>
-        <span>Webinar de Microbiología Cervecera</span>
-        <small>ECA · Escuela de Cerveceros Artesanales</small>
-      </div>
-    </div>
-    <p class="credits">Evento gratuito por Zoom · Lunes 30 de noviembre · 7:30 pm (CDMX)</p>
-  </footer>
-
+<!-- ======= STRIP ======= -->
+<div class="strip">
+  <div class="wrap">
+    <div><b>100%</b><small>Gratuito</small></div>
+    <div><b>4</b><small>Módulos temáticos</small></div>
+    <div><b>En vivo</b><small>Con sesión de preguntas</small></div>
+    <div><b>Zoom</b><small>Desde cualquier lugar</small></div>
+  </div>
 </div>
+
+<!-- ======= PARA QUIÉN ======= -->
+<section class="block" id="para-quien">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head" style="text-align:left;margin:0 0 .5rem;max-width:none">
+        <span class="kicker">¿Es para ti?</span>
+        <h2>Este webinar es para ti si…</h2>
+      </div>
+      <ul class="check-list">
+        <li><span class="ck">✓</span><span>Elaboras tu propia cerveza y quieres <strong>dejar de adivinar</strong>: entender el porqué químico de cada paso.</span></li>
+        <li><span class="ck">✓</span><span>Trabajas en una cervecería y buscas <strong>elevar la consistencia y la calidad</strong> de tu producto lote a lote.</span></li>
+        <li><span class="ck">✓</span><span>Estudias gastronomía, química o food science y quieres ver la teoría aplicada <strong>en un proceso real</strong>.</span></li>
+        <li><span class="ck">✓</span><span>Planeas abrir tu propio proyecto cervecero y necesitas <strong>una base técnica sólida</strong> antes de invertir.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Detalles de la sesión</h3>
+      <p style="color:var(--muted);font-size:.95rem">Una sesión en vivo, directa al grano, con espacio para que tus dudas se respondan en el momento.</p>
+      <div class="meta">
+        <div><span>Evento</span><span>Webinar gratuito</span></div>
+        <div><span>Fecha</span><span>Martes 15 de diciembre</span></div>
+        <div><span>Horario</span><span>7:30 PM (CDMX)</span></div>
+        <div><span>Plataforma</span><span>Zoom · en vivo</span></div>
+        <div><span>Registro</span><span>Vía grupo de WhatsApp</span></div>
+        <div><span style="border:none">Costo</span><span style="border:none">$0 — sin costo</span></div>
+      </div>
+      <a class="btn btn-gold" href="https://chat.whatsapp.com/F38jOUYcGIlEr1lafZLeQ8" target="_blank" rel="noopener" style="width:100%;margin-top:1.4rem">
+        Quiero mi lugar →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= POR QUÉ AHORA ======= -->
+<section class="block" style="background:var(--bg2);border-top:1px solid rgba(245,168,0,.12)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">No es suerte, es método</span>
+      <h2>La diferencia entre una cerveza “bien” y una memorable</h2>
+      <p>Dos cerveceros pueden usar la misma receta y obtener resultados completamente distintos. La diferencia casi nunca está en la receta: está en el control del proceso. En este webinar verás, con criterios concretos, cómo agua, malta, lúpulo y levadura interactúan, y qué variables vigilar para que tu cerveza salga como la diseñaste — lote tras lote.</p>
+    </div>
+    <ul class="check-list" style="max-width:640px;margin:0 auto">
+      <li><span class="ck">✓</span><span><strong>Diagnosticar en lugar de adivinar:</strong> usar mediciones básicas para saber qué ajustar en tu siguiente lote.</span></li>
+      <li><span class="ck">✓</span><span><strong>Evitar errores comunes:</strong> los fallos de fermentación y proceso que arruinan más cervezas que cualquier mala receta.</span></li>
+      <li><span class="ck">✓</span><span><strong>Hablar el idioma técnico:</strong> interpreta fichas de estilo, análisis y especificaciones con confianza.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Dudas frecuentes</span>
+      <h2>Preguntas y respuestas</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>¿Realmente es gratuito?</summary>
+        <p>Sí, el webinar es completamente gratuito. Solo debes unirte al grupo de WhatsApp para recibir el enlace de Zoom y los recordatorios de la sesión.</p>
+      </details>
+      <details>
+        <summary>¿Necesito experiencia previa o conocimientos de química?</summary>
+        <p>No. El contenido está explicado de forma clara y práctica: si preparas (o consumes) cerveza artesanal con ganas de entender el proceso, lo seguirás sin problema.</p>
+      </details>
+      <details>
+        <summary>¿Cómo me registro y cómo entro a la sesión?</summary>
+        <p>Da clic en cualquier botón de esta página: te llevará al grupo de WhatsApp del evento. Ahí se compartirá el enlace de Zoom y se enviarán recordatorios antes del martes 15 de diciembre.</p>
+      </details>
+      <details>
+        <summary>¿A qué hora es si no vivo en Ciudad de México?</summary>
+        <p>La sesión es a las 7:30 PM hora CDMX (centro de México). Verifica la equivalencia con tu zona horaria para no perderte el inicio.</p>
+      </details>
+      <details>
+        <summary>¿Habrá oportunidad de hacer preguntas?</summary>
+        <p>Sí. Al ser una sesión en vivo por Zoom, tendrás espacio para plantear tus dudas directamente durante el webinar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FINAL CTA ======= -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow">🎟️ Cupos limitados</span>
+    <h2>¡Aparta tu lugar!</h2>
+    <p>Martes 15 de diciembre · 7:30 PM hora CDMX · En vivo por Zoom. Únete al grupo de WhatsApp y confirma tu acceso hoy mismo.</p>
+    <div class="countdown">
+      <p>Tiempo restante para registrarte</p>
+      <div class="cd-grid">
+        <div class="cd-cell"><div class="cd-num cd-d">--</div><div class="cd-lbl">Días</div></div>
+        <div class="cd-cell"><div class="cd-num cd-h">--</div><div class="cd-lbl">Horas</div></div>
+        <div class="cd-cell"><div class="cd-num cd-m">--</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-cell"><div class="cd-num cd-s">--</div><div class="cd-lbl">Seg</div></div>
+      </div>
+    </div>
+    <a class="btn btn-wa btn-xl" href="https://chat.whatsapp.com/F38jOUYcGIlEr1lafZLeQ8" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.03 4C9.4 4 4.03 9.37 4.03 16c0 2.1.55 4.06 1.5 5.77L4 28l6.4-1.5A11.94 11.94 0 0 0 16.03 28c6.63 0 12-5.37 12-12s-5.37-12-12-12zm0 21.8c-1.86 0-3.6-.5-5.1-1.38l-.37-.22-3.8.9.9-3.7-.24-.38A9.73 9.73 0 0 1 6.23 16c0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8zm5.5-7.3c-.3-.15-1.78-.88-2.06-.98-.27-.1-.47-.15-.67.15-.2.3-.77.98-.94 1.18-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.5 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.13-.27-.2-.57-.35z"/></svg>
+      Unirme al grupo de WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--gold2)">Ciencia y Química Cervecera</strong> — Conocimiento, análisis y procesos para una mejor cerveza.</p>
+    <p>Al unirte al grupo de WhatsApp aceptas recibir el enlace del evento y recordatorios por ese medio. Nos vemos el martes 15 de diciembre. 🍻</p>
+  </div>
+</footer>
 
 <script>
-  // Cuenta regresiva hasta el inicio del webinar (30 nov 2026, 19:30 CDMX / UTC-6)
-  (function(){
-    var target = new Date('2026-11-30T19:30:00-06:00').getTime();
-    var el = document.getElementById('countdown-note');
-    if(!el) return;
-    function tick(){
-      var diff = target - Date.now();
-      if(diff <= 0){
-        el.innerHTML = '<strong>¡Es hoy!</strong> El webinar ya comenzó: únete al grupo para el enlace de Zoom';
-        return;
-      }
-      var d = Math.floor(diff/86400000),
-          h = Math.floor(diff%86400000/3600000),
-          m = Math.floor(diff%3600000/60000);
-      el.innerHTML = '<strong>Lunes 30 de noviembre</strong> · 7:30 pm (CDMX) · por Zoom · ' +
-        (d > 0 ? 'faltan <strong>' + d + 'd ' + h + 'h ' + m + 'm</strong>'
-               : 'faltan <strong>' + h + 'h ' + m + 'm</strong>');
+  // Cuenta regresiva: martes 15 de diciembre, 7:30 PM hora CDMX (UTC-6)
+  var target = new Date("2026-12-15T19:30:00-06:00").getTime();
+  function pad(n){return String(n).padStart(2,"0");}
+  function tick(){
+    var diff = target - Date.now();
+    var boxes = document.querySelectorAll(".countdown");
+    if(diff <= 0){
+      boxes.forEach(function(b){
+        b.innerHTML = '<p style="font-size:1rem;letter-spacing:normal;text-transform:none;color:var(--gold2);font-weight:800">¡La sesión es hoy! Únete al grupo para recibir el enlace.</p>';
+      });
+      return;
     }
-    tick();
-    setInterval(tick, 60000);
-  })();
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    document.querySelectorAll(".cd-d").forEach(function(e){e.textContent = d;});
+    document.querySelectorAll(".cd-h").forEach(function(e){e.textContent = pad(h);});
+    document.querySelectorAll(".cd-m").forEach(function(e){e.textContent = pad(m);});
+    document.querySelectorAll(".cd-s").forEach(function(e){e.textContent = pad(s);});
+    setTimeout(tick, 1000);
+  }
+  tick();
 </script>
 </body>
 </html>
